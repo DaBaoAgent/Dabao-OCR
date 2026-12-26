@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-------------------------------------------------------------------------------
-本项目包含/移植自以下 MIT 许可项目，其版权声明如下（详见 THIRD_PARTY_NOTICES.md）：
-
-- Umi-OCR (https://github.com/hiroi-sora/Umi-OCR):
-  Copyright (c) 2023 hiroi-sora
-- RapidOCR-json (https://github.com/hiroi-sora/RapidOCR-json):
-  Copyright (c) 2022 hiroi-sora
-- GapTree_Sort_Algorithm (https://github.com/hiroi-sora/GapTree_Sort_Algorithm):
-  Copyright (c) 2023 hiroi-sora
-
-以上项目均以 MIT License 发布，许可全文与本文件一致。
