@@ -41,6 +41,8 @@ def _postprocess(blocks: List[dict], parser: str = None, ignore_area=None) -> Li
         stages.append(getParser(parser))
     for stage in stages:
         blocks = stage.run(blocks)
+        if not blocks:
+            return []  # 忽略区域可能滤掉全部文本块，后续排版解析不接受空输入
     return blocks
 
 

@@ -182,6 +182,30 @@ class TestEnhanced:
         st, _, res = _req(base_url + "/api/pdf", {"options": {}})
         assert res["code"] == 802
 
+    def test_pdf_ignore_area(self, base_url):
+        """tbpu.ignoreArea 与 /api/ocr 同格式：覆盖整页时该页文字被过滤。"""
+        payload = {
+            "path": PDF_SAMPLE,
+            "options": {
+                "dpi": 150,
+                "pages": "1",
+                "tbpu.ignoreArea": [[[0, 0], [99999, 99999]]],
+            },
+        }
+        st, _, res = _req(base_url + "/api/pdf", payload)
+        assert res["code"] == 100
+        assert len(res["data"]) == 1
+        assert "Dabao-OCR" not in res["data"][0]["text"]
+
+    @pytest.mark.parametrize("bad", ["bad", [[0, 0], [10, 10]], [[[0, "x"], [1, 1]]]])
+    def test_pdf_804_bad_ignore_area(self, base_url, bad):
+        payload = {
+            "path": PDF_SAMPLE,
+            "options": {"dpi": 150, "tbpu.ignoreArea": bad},
+        }
+        st, _, res = _req(base_url + "/api/pdf", payload)
+        assert res["code"] == 804
+
     def test_recognize_uses_service_fast_path(self, base_url, monkeypatch):
         """CLI 快通道：recognize(use_service=True) 应走常驻服务且结果一致。"""
         import dabao_ocr.service as svc

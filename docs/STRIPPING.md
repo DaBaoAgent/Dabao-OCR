@@ -8,6 +8,17 @@
 - 来源：本机安装的 `Umi-OCR_Rapid_v2.1.5`（Umi-OCR 2.1.5, RapidOCR 引擎版）
 - Umi-OCR 仓库：https://github.com/hiroi-sora/Umi-OCR （MIT, © hiroi-sora）
 - 引擎：RapidOCR-json v1.1.0（`UmiOCR-data/plugins/win7_x64_RapidOCR-json/`）
+- 上游同步基线：Umi-OCR `main` @ `83173ef`（v2.1.5+7，2027-01-02 同步）。相对 v2.1.5 的
+  上游差异及取舍：
+  - `b6301c4`（#872）：`/api/doc` 的 `tbpu.ignoreArea` 收到 `[[x1,y1],[x2,y2]]` 矩形时
+    补全为四点多边形再交给识别 —— 对应能力已移植到 `dabao_ocr/server.py` 的 `/api/pdf`
+    （`ocr_pdf` 本身已支持 `ignore_area`），格式校验与 `/api/ocr` 一致，非法返回 804。
+  - `63636c1`：点击截图，属纯 GUI 交互，不在本项目范围。
+  - 翻译与更新日志：仅涉及界面文案，不适用。
+  - `py_src/ocr/tbpu/` 与 `/api/ocr` 选项表自 v2.1.5 起无变化；
+    上游引擎包 `Umi-OCR_Rapid_v2.1.5.7z` 与 `vendor/RapidOCR-json/` 现有文件逐个 sha256 一致
+    （包内未被 `configs.txt` 引用的 `ch_PP-OCRv4_det_infer.onnx` 与 `ppocr_keys_v1.txt`
+    属可选模型，不引入）。
 
 ## 剥离（移除的部分）
 
@@ -76,6 +87,9 @@
 | 单栏方案的两处算法缺陷 | 沿用原版错误公式（行高误用 `l2`、bbox 误用 `b1`） | 原 8 种**保持不变**，另提供 4 种 `single_*_fixed` 修正版 |
 
 ## 升级路径
+
+当前已核对的上游基线：Umi-OCR `main` @ `83173ef`（v2.1.5+7，2027-01-02）。
+下次升级可先 diff 上游 `main` 相对该提交的变化，再按下列步骤处理。
 
 若未来升级 Umi-OCR / RapidOCR-json 版本：
 
