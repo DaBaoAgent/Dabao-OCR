@@ -219,6 +219,11 @@ class _Handler(BaseHTTPRequestHandler):
         if not isinstance(opt_in, dict):
             self._send_json({"code": 803, "data": "请求中 options 字段必须为字典。"})
             return
+        try:
+            validate_options(opt_in, self.engine_dir)
+        except Exception as e:
+            self._send_json({"code": 804, "data": f"options 解释失败。 {e}"})
+            return
         src_pdf = data.get("path")
         tmp = None
         try:
@@ -245,6 +250,7 @@ class _Handler(BaseHTTPRequestHandler):
                 angle=bool(opt_in.get("ocr.angle", False)),
                 max_side_len=int(opt_in.get("ocr.maxSideLen", 1024) or 1024),
                 parser=opt_in.get("tbpu.parser", "multi_para"),
+                ignore_area=opt_in.get("tbpu.ignoreArea") or None,
                 engine_dir=self.engine_dir,
             )
             data_fmt = opt_in.get("data.format", "text")
